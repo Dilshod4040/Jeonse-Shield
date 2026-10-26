@@ -1,0 +1,3 @@
+case_id,source,building_type,address_district,deposit_krw,market_value_krw,senior_debt_krw,red_flags,label,labelled_by,notes
+R001,real,다세대,,,,,,,,
+S001,synthetic,오피스텔,,,,,신탁,danger,,example row

@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Private data - real registries contain personal information. NEVER commit them.
+data/registries/*
+!data/registries/README.md
+data/cache/
+chroma_db/
+*.hwp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
