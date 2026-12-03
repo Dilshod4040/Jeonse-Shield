@@ -105,6 +105,10 @@ def assess(
 
 
 # --- Registry-level assessment (used by the agents) --------------------------
+from ..tracing import traced  # noqa: E402
+
+
+@traced("⑤ Risk rules (Python, no LLM)", run_type="tool")
 def assess_registry(registry, deposit_krw: int, market_value_krw: Optional[int],
                     today: Optional[date] = None) -> RiskResult:
     """Same rules as assess(), but reads the structured registry and records evidence lines."""

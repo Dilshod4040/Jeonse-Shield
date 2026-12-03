@@ -21,6 +21,7 @@ from typing import Annotated, Any, Dict, List, Optional, TypedDict
 
 from . import document_agent, legal_rag_agent, market_agent, report_agent, risk_analyst, verifier
 from ..rules import risk_rules
+from ..tracing import traced
 
 
 class State(TypedDict, total=False):
@@ -168,6 +169,7 @@ def _run_sequential(state: State, llm=None) -> State:
     return s
 
 
+@traced("Jeonse Shield analysis")
 def run_analysis(pdf_bytes: Optional[bytes] = None, deposit_krw: int = 0, *, registry=None,
                  registry_confirmed: bool = False, manual_value_krw: Optional[int] = None,
                  language: str = "English", today: Optional[date] = None, llm=None,

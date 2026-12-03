@@ -18,6 +18,7 @@ from typing import Dict, List, Optional
 from .. import config
 from ..schemas import MarketEstimate
 from ..tools import geocode, real_transaction_api
+from ..tracing import traced
 
 
 def _from_comparables(comps: List[Dict], area: float, source: str) -> Optional[MarketEstimate]:
@@ -39,6 +40,7 @@ def _sample(address: str) -> Optional[List[Dict]]:
     return None
 
 
+@traced("③ Market agent", run_type="tool")
 def estimate(address: str, area_m2: Optional[float], building_type: Optional[str],
              manual_value_krw: Optional[int] = None) -> tuple[Optional[MarketEstimate], str]:
     """Returns (estimate, note for the agent trace)."""

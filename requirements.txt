@@ -9,3 +9,4 @@ pandas>=2.2
 streamlit>=1.46
 requests>=2.32           # data.go.kr and Kakao APIs
 matplotlib>=3.8          # evaluation chart
+langsmith>=0.2           # optional tracing / observability (smith.langchain.com)

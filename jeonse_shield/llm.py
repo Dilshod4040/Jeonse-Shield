@@ -16,6 +16,7 @@ from typing import Type, TypeVar
 from pydantic import BaseModel
 
 from . import config
+from .tracing import wrap_client
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -51,7 +52,7 @@ class LLM:
     def __init__(self, model: str | None = None):
         import anthropic  # imported here so the rest of the package works without it
 
-        self.client = anthropic.Anthropic(api_key=config.key("ANTHROPIC_API_KEY"))
+        self.client = wrap_client(anthropic.Anthropic(api_key=config.key("ANTHROPIC_API_KEY")))
         self.model = model or config.LLM_MODEL
         self.calls = 0
         self.seconds = 0.0

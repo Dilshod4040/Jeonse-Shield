@@ -18,6 +18,7 @@ import pdfplumber
 
 from ..schemas import RegistryData, RegistryEntry
 from ..tools.pii_mask import mask
+from ..tracing import traced
 
 logging.getLogger("pdfminer").setLevel(logging.ERROR)
 
@@ -105,6 +106,7 @@ def extract_with_rules(pdf_bytes: bytes) -> RegistryData:
     return RegistryData(address=address, building_type=bld, area_m2=area, current_owner=owner, entries=entries)
 
 
+@traced("② Document agent")
 def run(pdf_bytes: bytes, llm=None) -> Tuple[RegistryData, str]:
     """Returns (registry, method). Falls back to rules if the LLM is unavailable or fails."""
     if llm is not None:

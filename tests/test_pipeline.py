@@ -82,6 +82,20 @@ class MarketTests(unittest.TestCase):
         self.assertEqual(est.source, "sample_data")
 
 
+class TracingTests(unittest.TestCase):
+    def test_pdf_bytes_and_llm_never_sent(self):
+        from jeonse_shield.tracing import _clean_inputs
+        out = _clean_inputs({"pdf_bytes": b"x" * 10, "llm": object(), "deposit_krw": 1})
+        self.assertEqual(out, {"pdf_bytes": "<10 bytes>", "deposit_krw": 1})
+
+    def test_tracing_off_keeps_function_unchanged(self):
+        from jeonse_shield import tracing
+        def f(x):
+            return x + 1
+        if not tracing.enabled():
+            self.assertIs(tracing.traced("t")(f), f)
+
+
 class LegalTests(unittest.TestCase):
     def test_retrieves_trust_passage(self):
         self.assertEqual(legal_rag_agent.retrieve("신탁이 뭐예요?")[0]["id"], "RISK-TRUST")

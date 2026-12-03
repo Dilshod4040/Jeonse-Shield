@@ -10,6 +10,8 @@ from typing import Dict, List
 
 from pydantic import BaseModel, Field
 
+from ..tracing import traced
+
 SYSTEM = """You are the Risk Analyst of Jeonse Shield, explaining jeonse risk findings to a tenant
 who may not know Korean law. For each finding write 2 short sentences in plain English:
 what it means and why it matters for the tenant's deposit.
@@ -36,6 +38,7 @@ def template_explanations(findings, refs: List[Dict]) -> Dict[str, str]:
     return out
 
 
+@traced("⑤ Risk Analyst agent")
 def explain(findings, refs: List[Dict], llm=None, use_templates: bool = False) -> tuple[Dict[str, str], str]:
     """Returns ({finding code: explanation}, method)."""
     if llm is None or use_templates:

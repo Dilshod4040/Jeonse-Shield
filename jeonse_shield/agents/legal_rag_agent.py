@@ -15,6 +15,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from .. import config
+from ..tracing import traced
 
 # Which passages each risk finding needs (used by the workflow, no search required)
 FINDING_REFS = {
@@ -46,6 +47,7 @@ def get(ids: List[str]) -> List[Dict]:
     return [by_id[i] for i in ids if i in by_id]
 
 
+@traced("④ Legal retrieval", run_type="retriever")
 def retrieve(query: str, k: int = 3) -> List[Dict]:
     vec, matrix = _index()
     scores = cosine_similarity(vec.transform([query]), matrix)[0]
@@ -58,6 +60,7 @@ def retrieve(query: str, k: int = 3) -> List[Dict]:
     return [dict(kb[i], score=round(float(scores[i]), 3)) for i in ranked if scores[i] > 0]
 
 
+@traced("④ Legal RAG agent", run_type="retriever")
 def refs_for_findings(codes: List[str]) -> List[Dict]:
     ids: List[str] = []
     for c in codes:
@@ -73,6 +76,7 @@ If the passages do not contain the answer, say so and suggest HUG (1566-9009) or
 Keep Korean legal terms in Korean in brackets. This is decision support, not legal advice."""
 
 
+@traced("④ Legal Q&A agent")
 def answer(question: str, llm=None, language: str = "English", report_summary: str = "") -> Dict:
     passages = retrieve(question, k=4)
     if llm is None:

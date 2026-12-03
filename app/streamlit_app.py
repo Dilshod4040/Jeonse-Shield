@@ -20,6 +20,7 @@ from jeonse_shield.agents import document_agent, legal_rag_agent, report_agent  
 from jeonse_shield.agents.supervisor import run_analysis  # noqa: E402
 from jeonse_shield.llm import get_llm  # noqa: E402
 from jeonse_shield.schemas import RegistryData  # noqa: E402
+from jeonse_shield.tracing import status as tracing_status  # noqa: E402
 
 st.set_page_config(page_title="Jeonse Shield", page_icon="🛡️", layout="wide")
 ss = st.session_state
@@ -57,6 +58,7 @@ with st.sidebar:
         st.warning("Offline mode: no API key — rule-based extraction and template explanations")
     st.caption("Price data: " + ("live data.go.kr API" if config.key("DATA_GO_KR_API_KEY") and config.key("KAKAO_REST_API_KEY")
                                  else "simulated sample data / your estimate"))
+    st.caption("LangSmith tracing: " + tracing_status())
     st.divider()
     st.subheader("🧪 Synthetic test cases")
     sample = st.selectbox("Load a sample registry", ["—"] + list(cases),

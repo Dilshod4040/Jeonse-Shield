@@ -15,6 +15,8 @@ from typing import Dict, List
 
 from pydantic import BaseModel, Field
 
+from ..tracing import traced
+
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
@@ -49,6 +51,7 @@ fully supported by the fact and the passages and does not contradict them. Retur
 unsupported explanations (empty list if all are fine)."""
 
 
+@traced("⑥ Verifier agent")
 def verify(findings, explanations: Dict[str, str], refs: List[Dict], market, extraction_method: str,
            level: str, llm=None) -> Dict:
     issues = []

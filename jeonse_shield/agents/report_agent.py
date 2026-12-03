@@ -9,6 +9,7 @@ from typing import Dict, List
 from pydantic import BaseModel
 
 from .. import config
+from ..tracing import traced
 
 LEVEL_TEXT = {
     "safe": "🟢 SAFE — no major red flags found",
@@ -80,6 +81,7 @@ def build(state: Dict) -> Dict:
 _NUMBERING = re.compile(r"^\s*\d+[.)]\s+")
 
 
+@traced("⑦ Report agent (translation)")
 def translate(report: Dict, language: str, llm=None) -> Dict:
     """Translate the human-readable strings. Numbers, codes and the Korean clauses stay as they are."""
     if language == "English" or llm is None:

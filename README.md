@@ -22,7 +22,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env            # macOS/Linux: cp .env.example .env  → paste ANTHROPIC_API_KEY
 python scripts/check_setup.py     # checks packages and the key
-python -m unittest discover tests # 18 tests, all offline
+python -m unittest discover tests # 20 tests, all offline
 python scripts/test_live_api.py   # optional: checks the data.go.kr + Kakao keys
 streamlit run app/streamlit_app.py
 ```
@@ -45,17 +45,25 @@ Without an API key the app runs in **offline mode** (rule-based extraction, temp
 approve before any analysis; (2) danger or low-confidence results are escalated to HUG (1566-9009)
 or legal aid (132); (3) the supervisor asks the tenant for missing documents.
 
+## Observability (LangSmith)
+With `LANGSMITH_TRACING=true` and a free `LANGSMITH_API_KEY` in `.env`, every analysis appears in
+[smith.langchain.com](https://smith.langchain.com) (project `jeonse-shield`) as a tree of named runs —
+② Document → ③ Market ∥ ④ Legal RAG → ⑤ Risk rules + Risk Analyst → ⑥ Verifier (and the re-check loop) → ⑦ Report —
+with every Claude prompt, answer, token count, latency and error. PDF bytes are never sent. Off by default;
+use synthetic or anonymised registries while tracing is on (`jeonse_shield/tracing.py`).
+
 ## Implemented vs. planned
 | Feature | Status |
 |---|---|
 | LangGraph workflow (parallel market ∥ legal, verifier re-check loop) | ✅ implemented |
 | Claude document extraction with structured output + PII masking | ✅ implemented (needs API key) |
 | Rule-based extraction fallback / offline mode | ✅ implemented |
-| Risk rules (ratio, 압류/가압류/가처분/신탁/경매, recent owner change) | ✅ implemented, 18 unit tests |
+| Risk rules (ratio, 압류/가압류/가처분/신탁/경매, recent owner change) | ✅ implemented, 20 unit tests |
 | Legal RAG (20 curated passages, TF-IDF + keyword hybrid) | ✅ implemented — passages to be verified by Gofir |
 | Verifier (number check + LLM-as-judge) and escalation | ✅ implemented |
 | Multilingual report + follow-up Q&A | ✅ implemented (needs API key) |
 | Streamlit app with human review step | ✅ implemented |
+| LangSmith tracing of every agent step and Claude call | ✅ implemented (optional, off by default) |
 | Evaluation on 30 synthetic registries, 2 layouts, 3 methods | ✅ implemented and run with Claude |
 | Live data.go.kr price API + Kakao geocoding | ✅ implemented and tested live (4 Dec 2026: 448 Gwanak-gu officetel sales; cancelled deals excluded) |
 | BGE-M3 embeddings + ChromaDB | ⏳ planned (TF-IDF used now) |
