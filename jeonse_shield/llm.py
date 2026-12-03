@@ -37,6 +37,16 @@ def _inline_refs(schema: dict) -> dict:
     return walk(schema)
 
 
+def _json_from_text(text: str) -> dict:
+    """Extract the first JSON object from a text answer (handles ```json fences)."""
+    import json
+
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end <= start:
+        raise ValueError("no JSON object in the answer")
+    return json.loads(text[start:end + 1])
+
+
 class LLM:
     def __init__(self, model: str | None = None):
         import anthropic  # imported here so the rest of the package works without it
@@ -65,13 +75,29 @@ class LLM:
             "description": f"Record the result as a {schema.__name__} object.",
             "input_schema": _inline_refs(schema.model_json_schema()),
         }
-        resp = self._create(max_tokens=max_tokens, system=system,
-                            messages=[{"role": "user", "content": prompt}],
-                            tools=[tool], tool_choice={"type": "tool", "name": "record_result"})
-        for block in resp.content:
-            if getattr(block, "type", "") == "tool_use":
-                return schema.model_validate(block.input)
-        raise RuntimeError("The model did not return structured output")
+        # Some newer models reject a *forced* tool_choice, so we use "auto" plus a clear
+        # instruction, and accept a JSON answer in plain text as a fallback.
+        system = (system + "\n\nAlways return your answer by calling the record_result tool exactly once. "
+                  "If you cannot call tools, reply with only the JSON object.")
+        messages = [{"role": "user", "content": prompt}]
+        last_error = None
+        for _ in range(2):
+            resp = self._create(max_tokens=max_tokens, system=system, messages=messages,
+                                tools=[tool], tool_choice={"type": "auto"})
+            text = ""
+            for block in resp.content:
+                kind = getattr(block, "type", "")
+                if kind == "tool_use":
+                    return schema.model_validate(block.input)
+                if kind == "text":
+                    text += block.text
+            try:
+                return schema.model_validate(_json_from_text(text))
+            except Exception as exc:  # ask once more, explicitly
+                last_error = exc
+                messages = messages + [{"role": "assistant", "content": text or "(no answer)"},
+                                       {"role": "user", "content": "Please call the record_result tool now."}]
+        raise RuntimeError(f"The model did not return structured output ({last_error})")
 
 
 def get_llm() -> LLM | None:

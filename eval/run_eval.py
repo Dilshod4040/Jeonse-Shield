@@ -80,6 +80,8 @@ def run_rules(case, pdf, llm):
 
 def run_agent(case, pdf, llm):
     s = run_analysis(pdf, case["deposit_krw"], today=date.fromisoformat(case["analysis_date"]), llm=llm)
+    if not str(s.get("extraction_method", "")).startswith("llm"):
+        raise RuntimeError(f"agent did not use the LLM: {s.get('extraction_method')}")
     return s["report"]["level"], score_registry(s["registry"], case)
 
 
@@ -127,14 +129,17 @@ def main():
         pdf = (config.SYNTHETIC / "pdf" / f"{case['case_id']}.pdf").read_bytes()
         for m in methods:
             t = time.time()
+            exc = None
             try:
                 pred, sc = METHODS[m](case, pdf, llm)
-            except Exception as exc:
+            except Exception as e:
+                exc = e
                 pred, sc = "error", {"debt_ok": False, "flags_ok": False, "owner_ok": False, "flags_found": 0,
                                      "flags_expected": len([f for f in case["expected_flags"] if f != "RECENT_OWNER_CHANGE"])}
-                print(f"{case['case_id']} {m}: {exc}")
+                print(f"{case['case_id']} {m}: {e}")
             records.append({"case": case["case_id"], "layout": case.get("layout", "A"), "method": m,
                             "expected": case["expected_label"], "predicted": pred,
+                            "error": "" if pred != "error" else str(exc)[:300],
                             "seconds": round(time.time() - t, 2), **sc})
             print(f"{case['case_id']:4} {m:8} expected={case['expected_label']:7} predicted={pred}")
     OUT.mkdir(exist_ok=True)

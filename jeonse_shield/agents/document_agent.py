@@ -110,6 +110,7 @@ def run(pdf_bytes: bytes, llm=None) -> Tuple[RegistryData, str]:
     if llm is not None:
         try:
             return extract_with_llm(pdf_bytes, llm), "llm"
-        except Exception as exc:  # network / quota / schema errors -> keep the demo alive
+        except Exception as exc:  # network / quota / schema errors -> keep the demo alive, but say so
             logging.warning("LLM extraction failed, using rule parser: %s", exc)
+            return extract_with_rules(pdf_bytes), f"rules (AI failed: {str(exc)[:160]})"
     return extract_with_rules(pdf_bytes), "rules"
