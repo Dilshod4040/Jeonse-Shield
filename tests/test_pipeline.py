@@ -62,6 +62,26 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(v["status"], "pass")
 
 
+class MarketTests(unittest.TestCase):
+    def test_cancelled_deals_are_skipped(self):
+        from jeonse_shield.tools.real_transaction_api import parse_items
+        xml = ("<response><body><items>"
+               "<item><dealAmount>16,500</dealAmount><excluUseAr>26.62</excluUseAr><umdNm>신림동</umdNm>"
+               "<dealYear>2026</dealYear><dealMonth>11</dealMonth><dealDay>19</dealDay><cdealType> </cdealType></item>"
+               "<item><dealAmount>99,000</dealAmount><excluUseAr>26.0</excluUseAr><umdNm>신림동</umdNm>"
+               "<dealYear>2026</dealYear><dealMonth>11</dealMonth><dealDay>2</dealDay><cdealType>O</cdealType></item>"
+               "</items></body></response>").encode()
+        trades = parse_items(xml)
+        self.assertEqual(len(trades), 1)
+        self.assertEqual(trades[0]["price_krw"], 165_000_000)
+
+    def test_synthetic_addresses_use_sample_data(self):
+        from jeonse_shield.agents import market_agent
+        c = CASES["S04"]
+        est, _ = market_agent.estimate(c["address"], c["area_m2"], c["building_type"])
+        self.assertEqual(est.source, "sample_data")
+
+
 class LegalTests(unittest.TestCase):
     def test_retrieves_trust_passage(self):
         self.assertEqual(legal_rag_agent.retrieve("신탁이 뭐예요?")[0]["id"], "RISK-TRUST")

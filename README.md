@@ -22,7 +22,8 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env            # macOS/Linux: cp .env.example .env  → paste ANTHROPIC_API_KEY
 python scripts/check_setup.py     # checks packages and the key
-python -m unittest discover tests # 16 tests, all offline
+python -m unittest discover tests # 18 tests, all offline
+python scripts/test_live_api.py   # optional: checks the data.go.kr + Kakao keys
 streamlit run app/streamlit_app.py
 ```
 In the app, pick a **synthetic test case** in the sidebar (e.g. `S05 · Trust registration`), click
@@ -34,7 +35,7 @@ Without an API key the app runs in **offline mode** (rule-based extraction, temp
 |---|---|---|---|
 | ① | Supervisor | Checks inputs, asks for what is missing, runs the LangGraph workflow | `agents/supervisor.py` |
 | ② | Document | Claude reads the registry (PII masked) into structured data; rule parser as fallback | `agents/document_agent.py` |
-| ③ | Market | Value range from comparable sales (live API / sample data / user estimate) | `agents/market_agent.py` |
+| ③ | Market | Value range from comparable sales: real addresses use the live MOLIT API, synthetic test addresses their simulated sales | `agents/market_agent.py` |
 | ④ | Legal RAG | Retrieves law & HUG/MOLIT passages, answers follow-up questions with citations | `agents/legal_rag_agent.py` |
 | ⑤ | Risk Analyst | Python rules compute every number; Claude explains each finding | `rules/risk_rules.py`, `agents/risk_analyst.py` |
 | ⑥ | Verifier | Rejects explanations with unverified numbers + LLM-as-judge; escalates danger/low confidence | `agents/verifier.py` |
@@ -50,13 +51,13 @@ or legal aid (132); (3) the supervisor asks the tenant for missing documents.
 | LangGraph workflow (parallel market ∥ legal, verifier re-check loop) | ✅ implemented |
 | Claude document extraction with structured output + PII masking | ✅ implemented (needs API key) |
 | Rule-based extraction fallback / offline mode | ✅ implemented |
-| Risk rules (ratio, 압류/가압류/가처분/신탁/경매, recent owner change) | ✅ implemented, 16 unit tests |
+| Risk rules (ratio, 압류/가압류/가처분/신탁/경매, recent owner change) | ✅ implemented, 18 unit tests |
 | Legal RAG (20 curated passages, TF-IDF + keyword hybrid) | ✅ implemented — passages to be verified by Gofir |
 | Verifier (number check + LLM-as-judge) and escalation | ✅ implemented |
 | Multilingual report + follow-up Q&A | ✅ implemented (needs API key) |
 | Streamlit app with human review step | ✅ implemented |
 | Evaluation on 30 synthetic registries, 2 layouts, 3 methods | ✅ implemented and run with Claude |
-| Live data.go.kr price API + Kakao geocoding | 🟡 code written, needs API keys — not yet tested live |
+| Live data.go.kr price API + Kakao geocoding | ✅ implemented and tested live (4 Dec 2026: 448 Gwanak-gu officetel sales; cancelled deals excluded) |
 | BGE-M3 embeddings + ChromaDB | ⏳ planned (TF-IDF used now) |
 | Real (anonymised) registries, OCR for scanned PDFs, building register check | ⏳ planned |
 

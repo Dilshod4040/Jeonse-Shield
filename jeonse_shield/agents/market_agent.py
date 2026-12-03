@@ -1,8 +1,9 @@
 """③ Market agent: estimate the property's market value from comparable sales.
 
 Source priority:
-  1. live_api    — data.go.kr real-transaction API (+ Kakao geocoding), if both keys exist
-  2. sample_data — simulated transactions for the 20 synthetic test addresses
+  1. sample_data — the synthetic test addresses always use their simulated transactions,
+                   so the demo and the evaluation stay reproducible
+  2. live_api    — real addresses: data.go.kr real-transaction API (+ Kakao geocoding)
   3. user_input  — value typed by the user (low confidence)
 
 Method: price per m² of comparables (same dong, area ±20%), median × area; the
@@ -41,6 +42,11 @@ def _sample(address: str) -> Optional[List[Dict]]:
 def estimate(address: str, area_m2: Optional[float], building_type: Optional[str],
              manual_value_krw: Optional[int] = None) -> tuple[Optional[MarketEstimate], str]:
     """Returns (estimate, note for the agent trace)."""
+    comps = _sample(address)
+    if comps and area_m2:
+        est = _from_comparables(comps, area_m2, "sample_data")
+        if est:
+            return est, f"synthetic test address: {est.n_comparables} simulated comparable sales"
     if area_m2 and config.key("DATA_GO_KR_API_KEY") and config.key("KAKAO_REST_API_KEY"):
         try:
             g = geocode.geocode(address)
@@ -56,11 +62,6 @@ def estimate(address: str, area_m2: Optional[float], building_type: Optional[str
             note = "live API returned no comparables; "
     else:
         note = ""
-    comps = _sample(address)
-    if comps and area_m2:
-        est = _from_comparables(comps, area_m2, "sample_data")
-        if est:
-            return est, note + f"simulated data: {est.n_comparables} comparable sales"
     if manual_value_krw:
         v = int(manual_value_krw)
         return (MarketEstimate(low_krw=int(v * 0.9), mid_krw=v, high_krw=int(v * 1.1), n_comparables=0,
