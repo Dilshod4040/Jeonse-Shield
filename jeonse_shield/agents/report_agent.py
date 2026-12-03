@@ -90,7 +90,8 @@ def translate(report: Dict, language: str, llm=None) -> Dict:
     target = config.LANGUAGES.get(language, language)
     system = (f"Translate each string of the JSON list into {target}. Keep every number, ₩ amount, percentage, "
               f"phone number and Korean legal term exactly as written (you may add a short {target} gloss in "
-              f"brackets). Return the same number of strings, in the same order, without numbering.")
+              f"brackets). Also translate the words inside formula lines such as '(senior debt ... + deposit ...) / "
+              f"market value ... = 64%'. Return the same number of strings, in the same order, without numbering.")
     try:
         out = llm.structured(system, json.dumps(texts, ensure_ascii=False), Translation).texts
         if len(out) != len(texts):
