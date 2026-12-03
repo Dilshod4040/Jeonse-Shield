@@ -52,6 +52,10 @@ With `LANGSMITH_TRACING=true` and a free `LANGSMITH_API_KEY` in `.env`, every an
 with every Claude prompt, answer, token count, latency and error. PDF bytes are never sent. Off by default;
 use synthetic or anonymised registries while tracing is on (`jeonse_shield/tracing.py`).
 
+![LangSmith trace of one analysis](docs/langsmith_trace.jpg)
+
+*One real trace (synthetic registry): LangGraph nodes with our named agents inside; the Claude call took 3.1 s and 2.2K tokens.*
+
 ## Implemented vs. planned
 | Feature | Status |
 |---|---|
