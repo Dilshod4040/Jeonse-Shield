@@ -47,5 +47,5 @@ def explain(findings, refs: List[Dict], llm=None, use_templates: bool = False) -
         got = {i.code: i.explanation for i in res.items}
         base = template_explanations(findings, refs)
         return {f.code: got.get(f.code) or base[f.code] for f in findings}, "llm"
-    except Exception:
-        return template_explanations(findings, refs), "template"
+    except Exception as exc:
+        return template_explanations(findings, refs), f"template (AI error: {str(exc)[:120]})"

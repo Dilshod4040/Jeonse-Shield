@@ -96,6 +96,8 @@ def make_nodes(llm=None):
         res = risk_rules.assess_registry(s["registry"], s["deposit_krw"], market_value, s.get("today"))
         retry = s.get("attempts", 0) > 0
         expl, method = risk_analyst.explain(res.findings, s["legal_refs"], llm, use_templates=retry)
+        if retry:
+            method += " (after verifier re-check)"
         ratio = f"{res.ratio:.0%}" if res.ratio is not None else "n/a"
         return {"risk": res, "explanations": expl, "explain_method": method,
                 "actions": risk_rules.actions_for(res.findings),

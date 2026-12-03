@@ -30,11 +30,11 @@ def _with_unit_forms(nums: set) -> set:
             v = float(n)
         except ValueError:
             continue
+        out.add(str(round(v)))
         for unit in (1e4, 1e6, 1e8, 1e9):
             if v >= unit:
                 q = v / unit
-                out.add(f"{q:g}")
-                out.add(f"{q:.1f}")
+                out |= {f"{q:g}", f"{q:.1f}", f"{q:.2f}", str(round(q)), str(int(q))}
     return out | {str(i) for i in range(0, 11)}  # small counts ("2 years", "1번") are always allowed
 
 

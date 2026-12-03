@@ -166,7 +166,7 @@ if "state" in ss and ss.state.get("report"):
     d2.download_button("⬇️ Download report (JSON)", json.dumps(r, ensure_ascii=False, indent=1, default=str),
                        "jeonse_shield_report.json", "application/json")
     with st.expander("🔎 Agent trace (how the agents worked)"):
-        st.dataframe(pd.DataFrame(s["log"]), width="stretch", hide_index=True)
+        st.table(pd.DataFrame(s["log"]).set_index("agent"))
         st.caption(f"Extraction: {s.get('extraction_method')} · explanations: {s.get('explain_method')} · "
                    f"verifier: {s['verification']['status']}")
 
