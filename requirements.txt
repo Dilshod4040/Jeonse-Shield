@@ -1,25 +1,11 @@
-# Core agent stack
-langgraph>=0.2
-langchain>=0.3
-langchain-anthropic>=0.3
-langchain-openai>=0.2
-langsmith>=0.1
+# Jeonse Shield — tested with Python 3.11–3.13
+anthropic>=0.40          # Claude API (AI mode; app also runs offline without a key)
+langgraph>=0.2           # agent workflow (falls back to a sequential runner if missing)
 pydantic>=2.7
 python-dotenv>=1.0
-
-# Retrieval (legal knowledge base)
-chromadb>=0.5
-sentence-transformers>=3.0   # loads the BAAI/bge-m3 embedding model
-
-# Documents
-pymupdf>=1.24                # PDF text extraction
-# paddleocr                  # OCR for scanned registries - install in Week 2 only if needed
-
-# Tools, app, reports
-requests>=2.32
+pdfplumber>=0.11         # registry PDF text/table extraction
+scikit-learn>=1.4        # TF-IDF retrieval for the legal knowledge base
 pandas>=2.2
-streamlit>=1.38
-reportlab>=4.2
-
-# Evaluation (Week 5)
-# ragas>=0.2
+streamlit>=1.46
+requests>=2.32           # data.go.kr and Kakao APIs
+matplotlib>=3.8          # evaluation chart

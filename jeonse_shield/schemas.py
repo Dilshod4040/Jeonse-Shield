@@ -1,10 +1,4 @@
-"""Shared data structures (structured output) used by every agent.
-
-The Document agent must return a RegistryData object — never free text —
-so that the rule engine and the other agents can rely on its fields.
-
-Owner: Rustambek (Week 2). Extend fields as you meet real registries.
-"""
+"""Shared data structures (structured output) used by every agent."""
 from __future__ import annotations
 
 from datetime import date
@@ -12,37 +6,52 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
+# Entry types that are critical red flags when active (order matters: longest match first)
+CRITICAL_KEYS = ["경매개시결정", "가압류", "가처분", "신탁", "압류"]
+
+
+def critical_key(entry_type: str) -> Optional[str]:
+    if "말소" in entry_type:
+        return None
+    for k in CRITICAL_KEYS:
+        if k in entry_type:
+            return k
+    return None
+
 
 class RegistryEntry(BaseModel):
     section: Literal["표제부", "갑구", "을구"]
-    rank: Optional[str] = Field(None, description="순위번호 as printed")
-    entry_type: str = Field(..., description="e.g. 소유권이전, 근저당권설정, 압류, 신탁")
-    registered_on: Optional[date] = None
-    amount_krw: Optional[int] = Field(None, description="채권최고액 for mortgages")
-    holder: Optional[str] = Field(None, description="creditor / owner (masked if a person)")
-    cancelled: bool = Field(False, description="True if struck through / 말소")
+    rank: Optional[str] = Field(None, description="순위번호 as printed, e.g. '2'")
+    entry_type: str = Field(..., description="등기목적, e.g. 소유권이전, 근저당권설정, 압류, 신탁, 1번근저당권설정등기말소")
+    registered_on: Optional[date] = Field(None, description="접수 date, ISO format")
+    amount_krw: Optional[int] = Field(None, description="채권최고액 in KRW for 근저당 entries, as an integer")
+    holder: Optional[str] = Field(None, description="creditor / owner / authority")
+    cancelled: bool = Field(False, description="True if a later entry cancels it (e.g. '1번근저당권설정등기말소')")
 
 
 class RegistryData(BaseModel):
     address: str
-    building_type: Optional[str] = None  # 다세대, 오피스텔, 아파트 ...
-    area_m2: Optional[float] = None
+    building_type: Optional[str] = Field(None, description="다세대, 오피스텔, 아파트 ...")
+    area_m2: Optional[float] = Field(None, description="전용면적 in m²")
     current_owner: Optional[str] = None
-    entries: List[RegistryEntry] = []
+    entries: List[RegistryEntry] = Field(default_factory=list)
 
     def active(self) -> List[RegistryEntry]:
-        return [e for e in self.entries if not e.cancelled]
+        return [e for e in self.entries if not e.cancelled and "말소" not in e.entry_type]
+
+    def mortgages(self) -> List[RegistryEntry]:
+        return [e for e in self.active() if e.section == "을구" and "근저당" in e.entry_type]
 
     def senior_debt_krw(self) -> int:
-        return sum(e.amount_krw or 0 for e in self.active()
-                   if e.section == "을구" and "근저당" in e.entry_type)
+        return sum(e.amount_krw or 0 for e in self.mortgages())
 
+    def critical_flags(self) -> List[str]:
+        return [k for e in self.active() if e.section == "갑구" and (k := critical_key(e.entry_type))]
 
-class LeaseTerms(BaseModel):
-    deposit_krw: int
-    start_date: Optional[date] = None
-    end_date: Optional[date] = None
-    special_terms: List[str] = Field(default_factory=list, description="특약 clauses")
+    def last_owner_change(self) -> Optional[date]:
+        dates = [e.registered_on for e in self.active()
+                 if e.section == "갑구" and "소유권이전" in e.entry_type and e.registered_on]
+        return max(dates) if dates else None
 
 
 class MarketEstimate(BaseModel):
@@ -51,3 +60,4 @@ class MarketEstimate(BaseModel):
     high_krw: int
     n_comparables: int
     confidence: Literal["low", "medium", "high"]
+    source: str = Field(..., description="live_api | sample_data | user_input")

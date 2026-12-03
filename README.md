@@ -5,57 +5,80 @@ Generative AI (생성형AI) course project — Sejong University.
 
 | Member | Main responsibility |
 |---|---|
-| Juraev Dilshodbek | Supervisor, risk & verifier agents, legal RAG, evaluation |
+| Juraev Dilshodbek | Supervisor workflow, risk & verifier agents, evaluation |
 | Rakhimov Rustambek | Document extraction, public-data API tools, Streamlit UI |
-| Toshpulatov Gofir | Legal knowledge collection, test-case labelling, multilingual review |
+| Toshpulatov Gofir | Legal knowledge base verification, test-case review, multilingual review |
 
-📄 Proposal: [`docs/proposal.pdf`](docs/proposal.pdf) · 📅 Plan: [`docs/PLAN.md`](docs/PLAN.md)
+📄 [Proposal](docs/proposal.pdf) · 📅 [Plan](docs/PLAN.md) · 📊 [Evaluation](eval/README.md)
 
 ![Architecture](docs/architecture.png)
 
+## Quick start
+```bash
+git clone https://github.com/Dilshod4040/Jeonse-Shield.git
+cd Jeonse-Shield
+python -m venv .venv
+.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env            # macOS/Linux: cp .env.example .env  → paste ANTHROPIC_API_KEY
+python scripts/check_setup.py     # checks packages and the key
+python -m unittest discover tests # 16 tests, all offline
+streamlit run app/streamlit_app.py
+```
+In the app, pick a **synthetic test case** in the sidebar (e.g. `S05 · Trust registration`), click
+**Read the registry**, review the table, tick the checkbox, click **Approve & analyse**.
+Without an API key the app runs in **offline mode** (rule-based extraction, template explanations).
+
 ## How it works
-1. The tenant uploads the property registry (등기부등본) and the draft contract, and enters the address and deposit.
-2. **Document agent** turns the registry into structured data; **Market agent** estimates the value from real transactions; **Legal RAG agent** finds the relevant law.
-3. **Risk Analyst** computes the ratios in Python (`jeonse_shield/rules/risk_rules.py`) and explains them.
-4. **Verifier** checks that every finding cites a source, then the report is produced in the tenant's language.
+| # | Agent | What it does | Where |
+|---|---|---|---|
+| ① | Supervisor | Checks inputs, asks for what is missing, runs the LangGraph workflow | `agents/supervisor.py` |
+| ② | Document | Claude reads the registry (PII masked) into structured data; rule parser as fallback | `agents/document_agent.py` |
+| ③ | Market | Value range from comparable sales (live API / sample data / user estimate) | `agents/market_agent.py` |
+| ④ | Legal RAG | Retrieves law & HUG/MOLIT passages, answers follow-up questions with citations | `agents/legal_rag_agent.py` |
+| ⑤ | Risk Analyst | Python rules compute every number; Claude explains each finding | `rules/risk_rules.py`, `agents/risk_analyst.py` |
+| ⑥ | Verifier | Rejects explanations with unverified numbers + LLM-as-judge; escalates danger/low confidence | `agents/verifier.py` |
+| ⑦ | Report | Builds and translates the report (EN / UZ / KO / RU / VI); HTML download | `agents/report_agent.py` |
+
+**Human in the loop:** (1) the tenant reviews and corrects the extracted registry data and must
+approve before any analysis; (2) danger or low-confidence results are escalated to HUG (1566-9009)
+or legal aid (132); (3) the supervisor asks the tenant for missing documents.
+
+## Implemented vs. planned
+| Feature | Status |
+|---|---|
+| LangGraph workflow (parallel market ∥ legal, verifier re-check loop) | ✅ implemented |
+| Claude document extraction with structured output + PII masking | ✅ implemented (needs API key) |
+| Rule-based extraction fallback / offline mode | ✅ implemented |
+| Risk rules (ratio, 압류/가압류/가처분/신탁/경매, recent owner change) | ✅ implemented, 16 unit tests |
+| Legal RAG (20 curated passages, TF-IDF + keyword hybrid) | ✅ implemented — passages to be verified by Gofir |
+| Verifier (number check + LLM-as-judge) and escalation | ✅ implemented |
+| Multilingual report + follow-up Q&A | ✅ implemented (needs API key) |
+| Streamlit app with human review step | ✅ implemented |
+| Evaluation on 30 synthetic registries, 2 layouts, 3 methods | ✅ implemented |
+| Live data.go.kr price API + Kakao geocoding | 🟡 code written, needs API keys — not yet tested live |
+| BGE-M3 embeddings + ChromaDB | ⏳ planned (TF-IDF used now) |
+| Real (anonymised) registries, OCR for scanned PDFs, building register check | ⏳ planned |
+
+## Evaluation (offline method; AI methods: run `python eval/run_eval.py` with a key)
+| method | layout | cases | field acc. | label acc. | danger recall |
+|---|---|---|---|---|---|
+| rules (no AI) | A — standard tables | 20 | 1.00 | 1.00 | 1.00 |
+| rules (no AI) | B — borderless / reformatted | 10 | 0.00 | 0.20 | **0.00** |
+
+The rule parser fails completely when the layout changes — dangerous registries look clean.
+This is the case the LLM Document agent is designed for; see `eval/README.md`.
 
 ## Project structure
 ```
-jeonse_shield/
-  agents/      supervisor, document, market, legal_rag, risk_analyst, verifier
-  tools/       data.go.kr APIs, Kakao geocoding, PII masking
-  rules/       deterministic risk rules (no LLM math)
-  schemas.py   shared Pydantic data models
-app/           Streamlit web app
-data/          legal sources, synthetic cases, private registries (git-ignored)
-eval/          40-case evaluation set and metrics
-tests/         unit tests
-docs/          proposal, plan, architecture, risk-rule table
+jeonse_shield/   agents/, tools/, rules/, schemas.py, llm.py, config.py
+app/             Streamlit app
+data/            synthetic/ (30 test registries + ground truth), legal/kb.jsonl, registries/ (private, git-ignored)
+eval/            run_eval.py, results/
+scripts/         analyze.py (CLI + backup reports), check_setup.py, make_sample_registries.py
+docs/            proposal, plan, architecture, demo/ backup reports
 ```
 
-## Setup (each member, once)
-1. Install **Python 3.11+**, **Git** and **VS Code**.
-2. Clone and create a virtual environment:
-   ```bash
-   git clone https://github.com/Dilshod4040/jeonse-shield.git
-   cd jeonse-shield
-   python -m venv .venv
-   # Windows:     .venv\Scripts\activate
-   # macOS/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-3. Copy `.env.example` to `.env` and paste your API keys. **Never commit `.env`.**
-4. Check that everything works:
-   ```bash
-   python -m unittest discover tests
-   streamlit run app/streamlit_app.py
-   ```
-
-## Team workflow
-- One branch per task: `git checkout -b rustam/document-agent`
-- Commit small and often, push, then open a **Pull Request**; another member reviews before merging into `main`.
-- Never push real registries or keys — `.gitignore` blocks them, so don't override it.
-- Meetings: **Monday** (plan the week) and **Thursday** (demo progress).
-
-## Disclaimer
-Jeonse Shield gives decision support, not legal advice. High-risk results are referred to HUG or legal aid.
+## Safety
+All test data is synthetic (가상 데이터). Never commit `.env` or real registries. Jeonse Shield gives
+decision support, not legal advice.

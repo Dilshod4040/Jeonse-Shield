@@ -102,3 +102,74 @@ def assess(
 
     overall = max((f.level for f in findings), key=_LEVEL_ORDER.__getitem__)
     return RiskResult(level=overall, ratio=ratio, findings=findings)
+
+
+# --- Registry-level assessment (used by the agents) --------------------------
+def assess_registry(registry, deposit_krw: int, market_value_krw: Optional[int],
+                    today: Optional[date] = None) -> RiskResult:
+    """Same rules as assess(), but reads the structured registry and records evidence lines."""
+    from ..schemas import critical_key
+
+    today = today or date.today()
+    findings: List[Finding] = []
+    ratio = None
+    debt = registry.senior_debt_krw()
+    if market_value_krw:
+        ratio = debt_to_value_ratio(debt, deposit_krw, market_value_krw)
+        ranks = ", ".join(f"을구 {e.rank}" for e in registry.mortgages()) or "no active 근저당"
+        findings.append(Finding(
+            code="RATIO", level=ratio_level(ratio),
+            message=(f"(senior debt ₩{debt:,} + deposit ₩{deposit_krw:,}) / market value "
+                     f"₩{market_value_krw:,} = {ratio:.0%}"),
+            evidence=f"{ranks}; market value from comparable sales"))
+    else:
+        findings.append(Finding(code="NO_MARKET_VALUE", level=CAUTION,
+                                message="Market value unknown — the debt ratio could not be calculated",
+                                evidence="market agent"))
+    for e in registry.active():
+        k = critical_key(e.entry_type) if e.section == "갑구" else None
+        if k:
+            findings.append(Finding(code=f"FLAG_{k}", level=DANGER, message=CRITICAL_ENTRY_TYPES[k],
+                                    evidence=f"갑구 {e.rank} {e.entry_type} ({e.registered_on or 'date n/a'})"))
+    last = registry.last_owner_change()
+    if last is not None:
+        days = (today - last).days
+        if 0 <= days <= RECENT_OWNER_CHANGE_DAYS:
+            findings.append(Finding(
+                code="RECENT_OWNER_CHANGE", level=CAUTION,
+                message=f"Ownership changed {days} days ago — a common pattern in jeonse fraud",
+                evidence=f"갑구 소유권이전 ({last})"))
+    overall = max((f.level for f in findings), key=_LEVEL_ORDER.__getitem__)
+    return RiskResult(level=overall, ratio=ratio, findings=findings)
+
+
+ACTIONS = {
+    ("RATIO", SAFE): "Double-check the market value with recent nearby sales before signing.",
+    ("RATIO", CAUTION): "Negotiate a lower deposit, or ask the landlord to repay part of the mortgage; confirm HUG guarantee eligibility first.",
+    ("RATIO", DANGER): "Do not sign at this deposit unless earlier mortgages are cancelled; consider a lower deposit or monthly rent (월세).",
+    ("NO_MARKET_VALUE", CAUTION): "Find the market value (e.g. 국토교통부 실거래가 공개시스템) before deciding.",
+    "FLAG_신탁": "Obtain the trust deed (신탁원부) and the trustee's written consent to the lease — otherwise do not sign.",
+    "FLAG_압류": "Require the seizure to be cancelled (말소) before paying anything.",
+    "FLAG_가압류": "Require the provisional seizure to be cancelled (말소) before paying anything.",
+    "FLAG_가처분": "Do not sign while an injunction is registered; ask a lawyer.",
+    "FLAG_경매개시결정": "Do not sign: the property is already in auction proceedings.",
+    "RECENT_OWNER_CHANGE": "Verify the new owner's ID and tax payment certificate, and re-check the registry on the balance payment day.",
+}
+
+
+def actions_for(findings: List[Finding]) -> List[str]:
+    out = []
+    for f in findings:
+        a = ACTIONS.get((f.code, f.level)) or ACTIONS.get(f.code)
+        if a and a not in out:
+            out.append(a)
+    out += ["On the balance payment day: re-check the registry, pay only to the registered owner's account.",
+            "On move-in day: report 전입신고 and get 확정일자 the same day, then apply for a deposit guarantee."]
+    return out
+
+
+def clause_ids_for(registry) -> List[str]:
+    ids = ["CLAUSE-NO-NEW-RIGHTS", "CLAUSE-TAX", "CLAUSE-GUARANTEE"]
+    if registry.mortgages():
+        ids.insert(1, "CLAUSE-CANCEL-MORTGAGE")
+    return ids

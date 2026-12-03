@@ -1,22 +1,27 @@
-"""Check that your .env keys work.  Run:  python scripts/check_setup.py"""
-import os
+"""Check that your installation and .env keys work.  Run:  python scripts/check_setup.py"""
 import sys
+from pathlib import Path
 
-from dotenv import load_dotenv
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-load_dotenv()
+from jeonse_shield import config  # noqa: E402
+from jeonse_shield.llm import get_llm  # noqa: E402
 
-if os.getenv("ANTHROPIC_API_KEY"):
-    from langchain_anthropic import ChatAnthropic
-    llm = ChatAnthropic(model=os.getenv("LLM_MODEL") or "claude-haiku-5-5")
-elif os.getenv("OPENAI_API_KEY"):
-    from langchain_openai import ChatOpenAI
-    llm = ChatOpenAI(model=os.getenv("LLM_MODEL") or "gpt-4o-mini")
+for pkg in ["anthropic", "langgraph", "streamlit", "pdfplumber", "sklearn", "pandas"]:
+    try:
+        __import__(pkg)
+        print(f"package {pkg:<11} OK")
+    except ImportError:
+        print(f"package {pkg:<11} MISSING  ->  pip install -r requirements.txt")
+
+llm = get_llm()
+if llm is None:
+    print("\nNo ANTHROPIC_API_KEY in .env -> the app runs in OFFLINE mode (rules + templates).")
 else:
-    sys.exit("No ANTHROPIC_API_KEY or OPENAI_API_KEY found in .env")
+    try:
+        print("\nLLM OK ->", llm.text("Answer in one sentence.", "Explain the Korean term 근저당 in Uzbek."))
+    except Exception as exc:
+        print(f"\nLLM ERROR: {exc}\n(check the key, billing credit, or set LLM_MODEL in .env)")
 
-answer = llm.invoke("Explain the Korean term 근저당 in one simple sentence in Uzbek.")
-print("LLM OK ->", answer.content)
-
-for key in ["DATA_GO_KR_API_KEY", "KAKAO_REST_API_KEY", "LANGSMITH_API_KEY"]:
-    print(f"{key}: {'set' if os.getenv(key) else 'missing (needed later)'}")
+for k in ["DATA_GO_KR_API_KEY", "KAKAO_REST_API_KEY"]:
+    print(f"{k}: {'set' if config.key(k) else 'not set (optional: live price data)'}")

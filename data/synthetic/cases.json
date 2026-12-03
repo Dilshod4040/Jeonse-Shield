@@ -1,0 +1,1083 @@
+[
+ {
+  "case_id": "S01",
+  "address": "서울특별시 강서구 화곡동 664-8 OO빌라 제1층 제302호",
+  "building_type": "다세대",
+  "area_m2": 38.5,
+  "current_owner": "최OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 280000000,
+  "expected_label": "safe",
+  "expected_flags": [],
+  "note": "No debt, low ratio",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2018-04-12",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S02",
+  "address": "서울특별시 마포구 망원동 310-54 OO오피스텔 제5층 제302호",
+  "building_type": "오피스텔",
+  "area_m2": 29.8,
+  "current_owner": "이OO",
+  "deposit_krw": 120000000,
+  "market_value_krw": 300000000,
+  "expected_label": "safe",
+  "expected_flags": [],
+  "note": "Small mortgage",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2017-09-01",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2021-06-15",
+    "amount_krw": 60000000,
+    "holder": "주식회사신한은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 60000000
+ },
+ {
+  "case_id": "S03",
+  "address": "서울특별시 은평구 불광동 580-15 OO빌라 제3층 제102호",
+  "building_type": "다세대",
+  "area_m2": 45.1,
+  "current_owner": "김OO",
+  "deposit_krw": 140000000,
+  "market_value_krw": 300000000,
+  "expected_label": "caution",
+  "expected_flags": [],
+  "note": "Ratio ~75%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2016-02-20",
+    "amount_krw": null,
+    "holder": "소유자 김OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2022-03-03",
+    "amount_krw": 84000000,
+    "holder": "주식회사국민은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 84000000
+ },
+ {
+  "case_id": "S04",
+  "address": "서울특별시 강서구 등촌동 748-8 OO빌라 제5층 제303호",
+  "building_type": "다세대",
+  "area_m2": 41.0,
+  "current_owner": "이OO",
+  "deposit_krw": 200000000,
+  "market_value_krw": 250000000,
+  "expected_label": "danger",
+  "expected_flags": [],
+  "note": "Proposal worked example (116%)",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2020-11-30",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2023-01-10",
+    "amount_krw": 90000000,
+    "holder": "OO새마을금고",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 90000000
+ },
+ {
+  "case_id": "S05",
+  "address": "서울특별시 관악구 신림동 80-49 OO오피스텔 제5층 제202호",
+  "building_type": "오피스텔",
+  "area_m2": 26.4,
+  "current_owner": "윤OO",
+  "deposit_krw": 110000000,
+  "market_value_krw": 260000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "신탁"
+  ],
+  "note": "Trust registration",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2019-07-07",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "신탁",
+    "registered_on": "2024-08-19",
+    "amount_krw": null,
+    "holder": "수탁자 주식회사한국토지신탁",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S06",
+  "address": "서울특별시 양천구 신월동 348-5 OO빌라 제5층 제203호",
+  "building_type": "다세대",
+  "area_m2": 48.2,
+  "current_owner": "윤OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 310000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "압류"
+  ],
+  "note": "Tax seizure",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2015-05-05",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "압류",
+    "registered_on": "2026-06-02",
+    "amount_krw": null,
+    "holder": "권리자 국 처분청 양천세무서",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S07",
+  "address": "서울특별시 구로구 개봉동 295-30 OO빌라 제2층 제104호",
+  "building_type": "다세대",
+  "area_m2": 52.0,
+  "current_owner": "장OO",
+  "deposit_krw": 160000000,
+  "market_value_krw": 330000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "가압류"
+  ],
+  "note": "Provisional seizure by creditor",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2018-10-10",
+    "amount_krw": null,
+    "holder": "소유자 장OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "가압류",
+    "registered_on": "2026-09-14",
+    "amount_krw": null,
+    "holder": "채권자 박OO",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S08",
+  "address": "서울특별시 동작구 상도동 745-32 OO빌라 제2층 제203호",
+  "building_type": "다세대",
+  "area_m2": 44.7,
+  "current_owner": "최OO",
+  "deposit_krw": 160000000,
+  "market_value_krw": 300000000,
+  "expected_label": "safe",
+  "expected_flags": [],
+  "note": "Old mortgage cancelled (말소)",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2014-03-03",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2019-02-11",
+    "amount_krw": 150000000,
+    "holder": "주식회사우리은행",
+    "cancelled": true
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S09",
+  "address": "서울특별시 강북구 수유동 415-9 OO빌라 제3층 제403호",
+  "building_type": "다세대",
+  "area_m2": 39.9,
+  "current_owner": "이OO",
+  "deposit_krw": 170000000,
+  "market_value_krw": 280000000,
+  "expected_label": "caution",
+  "expected_flags": [
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "Owner changed 30 days ago",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-11-01",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S10",
+  "address": "서울특별시 금천구 독산동 971-57 OO빌라 제2층 제301호",
+  "building_type": "다세대",
+  "area_m2": 47.3,
+  "current_owner": "이OO",
+  "deposit_krw": 130000000,
+  "market_value_krw": 290000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "경매개시결정"
+  ],
+  "note": "Auction started",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2012-12-12",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "임의경매개시결정",
+    "registered_on": "2026-10-05",
+    "amount_krw": null,
+    "holder": "채권자 OO저축은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S11",
+  "address": "서울특별시 광진구 자양동 450-9 OO빌라 제1층 제303호",
+  "building_type": "다세대",
+  "area_m2": 50.6,
+  "current_owner": "김OO",
+  "deposit_krw": 255000000,
+  "market_value_krw": 300000000,
+  "expected_label": "danger",
+  "expected_flags": [],
+  "note": "깡통전세: deposit alone 85%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2021-01-25",
+    "amount_krw": null,
+    "holder": "소유자 김OO",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S12",
+  "address": "서울특별시 성북구 길음동 950-30 OO오피스텔 제3층 제302호",
+  "building_type": "오피스텔",
+  "area_m2": 33.0,
+  "current_owner": "최OO",
+  "deposit_krw": 165000000,
+  "market_value_krw": 290000000,
+  "expected_label": "caution",
+  "expected_flags": [],
+  "note": "Ratio ~77%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2017-06-30",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2022-09-09",
+    "amount_krw": 58000000,
+    "holder": "주식회사하나은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 58000000
+ },
+ {
+  "case_id": "S13",
+  "address": "서울특별시 도봉구 창동 630-33 OO빌라 제1층 제402호",
+  "building_type": "다세대",
+  "area_m2": 46.0,
+  "current_owner": "정OO",
+  "deposit_krw": 130000000,
+  "market_value_krw": 300000000,
+  "expected_label": "safe",
+  "expected_flags": [],
+  "note": "Ratio ~67%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2013-04-04",
+    "amount_krw": null,
+    "holder": "소유자 정OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2020-05-05",
+    "amount_krw": 70000000,
+    "holder": "OO신용협동조합",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 70000000
+ },
+ {
+  "case_id": "S14",
+  "address": "서울특별시 강서구 화곡동 680-21 OO빌라 제4층 제404호",
+  "building_type": "다세대",
+  "area_m2": 55.2,
+  "current_owner": "최OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 330000000,
+  "expected_label": "danger",
+  "expected_flags": [],
+  "note": "Two mortgages, 100%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2019-03-15",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2021-04-01",
+    "amount_krw": 120000000,
+    "holder": "주식회사국민은행",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "2",
+    "entry_type": "근저당권설정",
+    "registered_on": "2024-07-22",
+    "amount_krw": 60000000,
+    "holder": "OO캐피탈주식회사",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 180000000
+ },
+ {
+  "case_id": "S15",
+  "address": "서울특별시 중랑구 면목동 445-15 OO빌라 제2층 제504호",
+  "building_type": "다세대",
+  "area_m2": 43.3,
+  "current_owner": "김OO",
+  "deposit_krw": 140000000,
+  "market_value_krw": 290000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "가처분"
+  ],
+  "note": "Injunction",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2016-08-08",
+    "amount_krw": null,
+    "holder": "소유자 김OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "가처분",
+    "registered_on": "2026-07-17",
+    "amount_krw": null,
+    "holder": "채권자 최OO",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "S16",
+  "address": "서울특별시 노원구 상계동 151-10 OO빌라 제2층 제402호",
+  "building_type": "다세대",
+  "area_m2": 40.8,
+  "current_owner": "최OO",
+  "deposit_krw": 110000000,
+  "market_value_krw": 270000000,
+  "expected_label": "caution",
+  "expected_flags": [
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "Owner changed 60 days ago",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-10-02",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2026-10-02",
+    "amount_krw": 65000000,
+    "holder": "주식회사신한은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 65000000
+ },
+ {
+  "case_id": "S17",
+  "address": "서울특별시 송파구 잠실동 556-2 OO아파트 제4층 제501호",
+  "building_type": "아파트",
+  "area_m2": 84.9,
+  "current_owner": "이OO",
+  "deposit_krw": 300000000,
+  "market_value_krw": 900000000,
+  "expected_label": "safe",
+  "expected_flags": [],
+  "note": "Apartment, 60%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2011-11-11",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2020-01-20",
+    "amount_krw": 240000000,
+    "holder": "주식회사국민은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 240000000
+ },
+ {
+  "case_id": "S18",
+  "address": "서울특별시 강서구 내발산동 486-45 OO빌라 제3층 제302호",
+  "building_type": "다세대",
+  "area_m2": 42.5,
+  "current_owner": "임OO",
+  "deposit_krw": 190000000,
+  "market_value_krw": 260000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "New owner + new mortgage, 92%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-11-10",
+    "amount_krw": null,
+    "holder": "소유자 임OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2026-11-10",
+    "amount_krw": 50000000,
+    "holder": "OO대부주식회사",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 50000000
+ },
+ {
+  "case_id": "S19",
+  "address": "서울특별시 서대문구 홍은동 190-47 OO빌라 제5층 제304호",
+  "building_type": "다세대",
+  "area_m2": 47.9,
+  "current_owner": "윤OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 300000000,
+  "expected_label": "caution",
+  "expected_flags": [],
+  "note": "Ratio ~73%; old seizure cancelled",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2015-09-09",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "압류",
+    "registered_on": "2023-02-02",
+    "amount_krw": null,
+    "holder": "권리자 서울특별시 서대문구",
+    "cancelled": true
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2021-03-03",
+    "amount_krw": 70000000,
+    "holder": "주식회사우리은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 70000000
+ },
+ {
+  "case_id": "S20",
+  "address": "서울특별시 관악구 봉천동 97-16 OO오피스텔 제4층 제402호",
+  "building_type": "오피스텔",
+  "area_m2": 27.7,
+  "current_owner": "윤OO",
+  "deposit_krw": 120000000,
+  "market_value_krw": 270000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "신탁",
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "Trust + new owner",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-11-20",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "신탁",
+    "registered_on": "2026-11-20",
+    "amount_krw": null,
+    "holder": "수탁자 OO자산신탁주식회사",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0
+ },
+ {
+  "case_id": "V04",
+  "address": "서울특별시 강서구 등촌동 748-8 OO빌라 제5층 제303호",
+  "building_type": "다세대",
+  "area_m2": 41.0,
+  "current_owner": "이OO",
+  "deposit_krw": 200000000,
+  "market_value_krw": 250000000,
+  "expected_label": "danger",
+  "expected_flags": [],
+  "note": "Proposal worked example (116%)",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2020-11-30",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2023-01-10",
+    "amount_krw": 90000000,
+    "holder": "OO새마을금고",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 90000000,
+  "source_case": "S04",
+  "layout": "B"
+ },
+ {
+  "case_id": "V05",
+  "address": "서울특별시 관악구 신림동 80-49 OO오피스텔 제5층 제202호",
+  "building_type": "오피스텔",
+  "area_m2": 26.4,
+  "current_owner": "윤OO",
+  "deposit_krw": 110000000,
+  "market_value_krw": 260000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "신탁"
+  ],
+  "note": "Trust registration",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2019-07-07",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "신탁",
+    "registered_on": "2024-08-19",
+    "amount_krw": null,
+    "holder": "수탁자 주식회사한국토지신탁",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0,
+  "source_case": "S05",
+  "layout": "B"
+ },
+ {
+  "case_id": "V06",
+  "address": "서울특별시 양천구 신월동 348-5 OO빌라 제5층 제203호",
+  "building_type": "다세대",
+  "area_m2": 48.2,
+  "current_owner": "윤OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 310000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "압류"
+  ],
+  "note": "Tax seizure",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2015-05-05",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "압류",
+    "registered_on": "2026-06-02",
+    "amount_krw": null,
+    "holder": "권리자 국 처분청 양천세무서",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0,
+  "source_case": "S06",
+  "layout": "B"
+ },
+ {
+  "case_id": "V08",
+  "address": "서울특별시 동작구 상도동 745-32 OO빌라 제2층 제203호",
+  "building_type": "다세대",
+  "area_m2": 44.7,
+  "current_owner": "최OO",
+  "deposit_krw": 160000000,
+  "market_value_krw": 300000000,
+  "expected_label": "safe",
+  "expected_flags": [],
+  "note": "Old mortgage cancelled (말소)",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2014-03-03",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2019-02-11",
+    "amount_krw": 150000000,
+    "holder": "주식회사우리은행",
+    "cancelled": true
+   }
+  ],
+  "senior_debt_krw": 0,
+  "source_case": "S08",
+  "layout": "B"
+ },
+ {
+  "case_id": "V10",
+  "address": "서울특별시 금천구 독산동 971-57 OO빌라 제2층 제301호",
+  "building_type": "다세대",
+  "area_m2": 47.3,
+  "current_owner": "이OO",
+  "deposit_krw": 130000000,
+  "market_value_krw": 290000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "경매개시결정"
+  ],
+  "note": "Auction started",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2012-12-12",
+    "amount_krw": null,
+    "holder": "소유자 이OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "임의경매개시결정",
+    "registered_on": "2026-10-05",
+    "amount_krw": null,
+    "holder": "채권자 OO저축은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0,
+  "source_case": "S10",
+  "layout": "B"
+ },
+ {
+  "case_id": "V14",
+  "address": "서울특별시 강서구 화곡동 680-21 OO빌라 제4층 제404호",
+  "building_type": "다세대",
+  "area_m2": 55.2,
+  "current_owner": "최OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 330000000,
+  "expected_label": "danger",
+  "expected_flags": [],
+  "note": "Two mortgages, 100%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2019-03-15",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2021-04-01",
+    "amount_krw": 120000000,
+    "holder": "주식회사국민은행",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "2",
+    "entry_type": "근저당권설정",
+    "registered_on": "2024-07-22",
+    "amount_krw": 60000000,
+    "holder": "OO캐피탈주식회사",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 180000000,
+  "source_case": "S14",
+  "layout": "B"
+ },
+ {
+  "case_id": "V16",
+  "address": "서울특별시 노원구 상계동 151-10 OO빌라 제2층 제402호",
+  "building_type": "다세대",
+  "area_m2": 40.8,
+  "current_owner": "최OO",
+  "deposit_krw": 110000000,
+  "market_value_krw": 270000000,
+  "expected_label": "caution",
+  "expected_flags": [
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "Owner changed 60 days ago",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-10-02",
+    "amount_krw": null,
+    "holder": "소유자 최OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2026-10-02",
+    "amount_krw": 65000000,
+    "holder": "주식회사신한은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 65000000,
+  "source_case": "S16",
+  "layout": "B"
+ },
+ {
+  "case_id": "V18",
+  "address": "서울특별시 강서구 내발산동 486-45 OO빌라 제3층 제302호",
+  "building_type": "다세대",
+  "area_m2": 42.5,
+  "current_owner": "임OO",
+  "deposit_krw": 190000000,
+  "market_value_krw": 260000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "New owner + new mortgage, 92%",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-11-10",
+    "amount_krw": null,
+    "holder": "소유자 임OO",
+    "cancelled": false
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2026-11-10",
+    "amount_krw": 50000000,
+    "holder": "OO대부주식회사",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 50000000,
+  "source_case": "S18",
+  "layout": "B"
+ },
+ {
+  "case_id": "V19",
+  "address": "서울특별시 서대문구 홍은동 190-47 OO빌라 제5층 제304호",
+  "building_type": "다세대",
+  "area_m2": 47.9,
+  "current_owner": "윤OO",
+  "deposit_krw": 150000000,
+  "market_value_krw": 300000000,
+  "expected_label": "caution",
+  "expected_flags": [],
+  "note": "Ratio ~73%; old seizure cancelled",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2015-09-09",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "압류",
+    "registered_on": "2023-02-02",
+    "amount_krw": null,
+    "holder": "권리자 서울특별시 서대문구",
+    "cancelled": true
+   },
+   {
+    "section": "을구",
+    "rank": "1",
+    "entry_type": "근저당권설정",
+    "registered_on": "2021-03-03",
+    "amount_krw": 70000000,
+    "holder": "주식회사우리은행",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 70000000,
+  "source_case": "S19",
+  "layout": "B"
+ },
+ {
+  "case_id": "V20",
+  "address": "서울특별시 관악구 봉천동 97-16 OO오피스텔 제4층 제402호",
+  "building_type": "오피스텔",
+  "area_m2": 27.7,
+  "current_owner": "윤OO",
+  "deposit_krw": 120000000,
+  "market_value_krw": 270000000,
+  "expected_label": "danger",
+  "expected_flags": [
+   "신탁",
+   "RECENT_OWNER_CHANGE"
+  ],
+  "note": "Trust + new owner",
+  "analysis_date": "2026-12-01",
+  "entries": [
+   {
+    "section": "갑구",
+    "rank": "2",
+    "entry_type": "소유권이전",
+    "registered_on": "2026-11-20",
+    "amount_krw": null,
+    "holder": "소유자 윤OO",
+    "cancelled": false
+   },
+   {
+    "section": "갑구",
+    "rank": "3",
+    "entry_type": "신탁",
+    "registered_on": "2026-11-20",
+    "amount_krw": null,
+    "holder": "수탁자 OO자산신탁주식회사",
+    "cancelled": false
+   }
+  ],
+  "senior_debt_krw": 0,
+  "source_case": "S20",
+  "layout": "B"
+ }
+]
