@@ -4,13 +4,13 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(ROOT / ".env", override=True)  # always the project's .env, whatever the start folder
 except ImportError:  # python-dotenv not installed: rely on real environment variables
     pass
-
-ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SYNTHETIC = DATA / "synthetic"
 LEGAL_KB = DATA / "legal" / "kb.jsonl"

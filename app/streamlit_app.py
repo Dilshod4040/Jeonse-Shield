@@ -26,8 +26,15 @@ ss = st.session_state
 
 
 @st.cache_resource
-def _llm():
+def _cached_llm():
     return get_llm()
+
+
+def _llm():
+    llm = _cached_llm()
+    if llm is None:  # never remember "offline": the key may have been added since the app started
+        _cached_llm.clear()
+    return llm
 
 
 @st.cache_data
