@@ -35,6 +35,10 @@ except requests.HTTPError as e:
     print("   ERROR", e.response.status_code, hide(e.response.text[:300]))
     g = None
 
+if not g:  # still test data.go.kr with Gwanak-gu's known district code
+    print("   (Kakao failed: testing data.go.kr with Gwanak-gu LAWD_CD 11620 instead)")
+    g = {"lawd_cd": "11620", "dong": "신림동", "fallback": True}
+
 if g:
     ym = real_transaction_api._months_back(2)[1]   # last full month
     service = real_transaction_api.SERVICES[BUILDING]
@@ -54,6 +58,9 @@ if g:
     except Exception as e:
         print("   ERROR", type(e).__name__, hide(str(e))[:300])
 
+    if g.get("fallback"):
+        print("\n5) Market agent end to end: skipped until Kakao works")
+        sys.exit(0)
     print("\n5) Market agent end to end:")
     est, note = market_agent.estimate(ADDRESS, AREA_M2, BUILDING)
     print("   note:", note)
