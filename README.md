@@ -55,19 +55,37 @@ or legal aid (132); (3) the supervisor asks the tenant for missing documents.
 | Verifier (number check + LLM-as-judge) and escalation | ✅ implemented |
 | Multilingual report + follow-up Q&A | ✅ implemented (needs API key) |
 | Streamlit app with human review step | ✅ implemented |
-| Evaluation on 30 synthetic registries, 2 layouts, 3 methods | ✅ implemented |
+| Evaluation on 30 synthetic registries, 2 layouts, 3 methods | ✅ implemented and run with Claude |
 | Live data.go.kr price API + Kakao geocoding | 🟡 code written, needs API keys — not yet tested live |
 | BGE-M3 embeddings + ChromaDB | ⏳ planned (TF-IDF used now) |
 | Real (anonymised) registries, OCR for scanned PDFs, building register check | ⏳ planned |
 
-## Evaluation (offline method; AI methods: run `python eval/run_eval.py` with a key)
-| method | layout | cases | field acc. | label acc. | danger recall |
-|---|---|---|---|---|---|
-| rules (no AI) | A — standard tables | 20 | 1.00 | 1.00 | 1.00 |
-| rules (no AI) | B — borderless / reformatted | 10 | 0.00 | 0.20 | **0.00** |
+## Evaluation — 30 synthetic registries, 3 methods (Claude Sonnet, 3 Dec 2026)
+| Method | Layout | Cases | Field acc. | Label acc. | Danger recall | Red-flag recall | s / case |
+|---|---|---|---|---|---|---|---|
+| **Jeonse Shield (agents)** | A — standard tables | 20 | **1.00** | **1.00** | **1.00** | **1.00** | 9.4 |
+| **Jeonse Shield (agents)** | B — reformatted | 10 | **1.00** | **1.00** | **1.00** | **1.00** | 10.0 |
+| Single-prompt LLM | A | 20 | 0.95* | 0.75 | 0.80 | 1.00 | 6.6 |
+| Single-prompt LLM | B | 10 | 0.90* | 0.90 | 1.00 | 1.00 | 6.7 |
+| Rules only (no AI) | A | 20 | 1.00 | 1.00 | 1.00 | 1.00 | 0.3 |
+| Rules only (no AI) | B | 10 | 0.00 | 0.20 | **0.00** | 0.00 | 0.2 |
 
-The rule parser fails completely when the layout changes — dangerous registries look clean.
-This is the case the LLM Document agent is designed for; see `eval/README.md`.
+\* baseline scored on red flags only (it returns no structured fields).
+
+![Danger recall](eval/results/danger_recall.png)
+
+**Observations**
+- The rules-only parser is perfect on the layout it was written for and fails completely on a new
+  layout — dangerous registries look clean. The LLM Document agent handles both layouts.
+- The single-prompt LLM finds the red flags but misjudges the **numbers and dates**: it missed a 가압류
+  danger case (S07), a 깡통전세 ratio of 85% (S11), and rated recent owner changes (S09, S16) and a
+  73% ratio (S19) as safe. Separating extraction (LLM) from calculation (code) fixes this.
+- Cost of accuracy: ~10 s per case vs ~7 s for the single prompt.
+
+**Limitations (be honest in the presentation):** the 30 cases are synthetic and written by the team,
+and the labels follow the same HUG/MOLIT rules that the risk engine implements — so the evaluation
+mainly measures *extraction robustness and reasoning reliability*, not whether the thresholds are right.
+Next step: anonymised real registries labelled by a licensed agent.
 
 ## Project structure
 ```

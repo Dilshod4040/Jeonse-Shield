@@ -157,11 +157,19 @@ def main():
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        pivot = summary.pivot(index="layout", columns="method", values="danger_recall")
-        ax = pivot.plot(kind="bar", rot=0, figsize=(6, 3.5), ylim=(0, 1.05),
-                        title="Danger recall by registry layout (higher is safer)")
-        ax.set_xlabel("Registry layout (A = standard tables, B = borderless / reformatted)")
-        ax.set_ylabel("share of dangerous cases caught")
+        names = {"agent": "Jeonse Shield (agents)", "baseline": "Single-prompt LLM", "rules": "Rules only (no AI)"}
+        pivot = summary.pivot(index="layout", columns="method", values="danger_recall").rename(columns=names)
+        pivot.index = ["A: standard tables", "B: reformatted"][:len(pivot.index)]
+        colors = {"Jeonse Shield (agents)": "#2b6cb0", "Single-prompt LLM": "#ed8936", "Rules only (no AI)": "#a0aec0"}
+        ax = pivot.plot(kind="bar", rot=0, figsize=(7, 3.8), ylim=(0, 1.18), width=0.75,
+                        color=[colors.get(c, "#888") for c in pivot.columns],
+                        title="Share of dangerous registries correctly rated 'danger'")
+        for container in ax.containers:
+            ax.bar_label(container, labels=[f"{v:.0%}" for v in container.datavalues], fontsize=9, padding=2)
+        ax.set_xlabel("")
+        ax.set_ylabel("danger recall")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, frameon=False, fontsize=9)
+        ax.spines[["top", "right"]].set_visible(False)
         plt.tight_layout()
         plt.savefig(OUT / "danger_recall.png", dpi=150)
     except Exception as exc:

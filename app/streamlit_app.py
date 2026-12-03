@@ -138,28 +138,28 @@ if "state" in ss and ss.state.get("report"):
     s, r = ss.state, ss.state["report"]
     st.header("3 · Report")
     {"danger": st.error, "caution": st.warning, "safe": st.success}[r["level"]](r["headline"])
+    L = report_agent.labels(r.get("language", "English"))
     m1, m2, m3 = st.columns(3)
-    m1.metric("(Senior debt + deposit) / value", f"{r['ratio']:.0%}" if r["ratio"] is not None else "n/a")
-    m2.metric("Market value (est.)", f"₩{r['market']['mid_krw'] / 1e6:,.0f}M" if r["market"] else "n/a",
+    m1.metric(L["ratio"], f"{r['ratio']:.0%}" if r["ratio"] is not None else "n/a")
+    m2.metric(L["market"], f"₩{r['market']['mid_krw'] / 1e6:,.0f}M" if r["market"] else "n/a",
               help=s.get("market_note", ""))
     m3.metric("Senior debt (근저당)", f"₩{s['registry'].senior_debt_krw() / 1e6:,.0f}M")
     if r["escalate"]:
-        st.warning("⚠️ Recommended: consult HUG (1566-9009) or legal aid (132) before signing — "
-                   + ", ".join(r["escalate_reasons"]))
-    st.subheader("Findings")
+        st.warning("⚠️ " + r["escalation_text"])
+    st.subheader(L["findings"])
     for f in r["findings"]:
         icon = {"danger": "🔴", "caution": "🟡", "safe": "🟢"}[f["level"]]
         with st.expander(f"{icon} {f['fact']}", expanded=f["level"] != "safe"):
             st.write(f["explanation"])
-            st.caption(f"Evidence: {f['evidence']}")
-    st.subheader("What to do")
+            st.caption(f"{L['evidence']}: {f['evidence']}")
+    st.subheader(L["todo"])
     for i, a in enumerate(r["actions"], 1):
         st.write(f"{i}. {a}")
-    st.subheader("Protective clauses (특약) to add")
+    st.subheader(L["clauses"])
     for c in r["clauses"]:
         with st.expander(c["title"]):
             st.write(c["text"])
-    st.caption("Sources: " + "; ".join(f"[{x['id']}] {x['source']}" for x in r["sources"]))
+    st.caption(L["sources"] + ": " + "; ".join(f"[{x['id']}] {x['source']}" for x in r["sources"]))
     st.caption(r["disclaimer"])
     d1, d2 = st.columns(2)
     d1.download_button("⬇️ Download report (HTML)", report_agent.to_html(r), "jeonse_shield_report.html", "text/html")
