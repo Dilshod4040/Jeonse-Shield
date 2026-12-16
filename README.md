@@ -13,6 +13,16 @@ Generative AI (생성형AI) course project — Sejong University.
 
 ![Architecture](docs/architecture.png)
 
+## Requirements
+- **Python 3.11 or newer** (tested with 3.13 on Windows 11) and Git.
+- Dependencies are in `requirements.txt` (anthropic, langgraph, langsmith, pydantic, pdfplumber,
+  scikit-learn, pandas, streamlit, requests, matplotlib, python-dotenv). No GPU and **no model or data
+  downloads** are needed: the model runs through the Anthropic API, and the 30 synthetic test registries and
+  the legal knowledge base are included in `data/`.
+- **API keys** go in `.env` (copy `.env.example`; never commit `.env`):
+  `ANTHROPIC_API_KEY` for AI mode; optional `DATA_GO_KR_API_KEY` + `KAKAO_REST_API_KEY` for live prices;
+  optional `LANGSMITH_API_KEY` for tracing. With no keys at all the app still runs in offline mode.
+
 ## Quick start
 ```bash
 git clone https://github.com/Dilshod4040/Jeonse-Shield.git
@@ -29,6 +39,23 @@ streamlit run app/streamlit_app.py
 In the app, pick a **synthetic test case** in the sidebar (e.g. `S05 · Trust registration`), click
 **Read the registry**, review the table, tick the checkbox, click **Approve & analyse**.
 Without an API key the app runs in **offline mode** (rule-based extraction, template explanations).
+
+## Demo (about 3 minutes, synthetic case V05)
+1. Start the app (`streamlit run app/streamlit_app.py`) and check the sidebar shows **AI mode: Claude**.
+2. Sidebar: **Report language** = English; **Load a sample registry** = `V05 · Trust registration`
+   (the deposit fills in automatically).
+3. Click **📄 Read the registry**: Claude extracts the entries in a few seconds, including the **신탁** (trust)
+   row that the rule-based parser misses in this layout.
+4. Tick **"I have checked these entries…"** and click **✅ Approve & analyse** (human-in-the-loop step).
+5. Report: **DANGER** although the debt ratio is only 42% — the trust registration is the risk. Open a finding
+   to see its evidence (갑구 3), then the next steps and protective clauses (특약).
+6. Open **🔎 Agent trace** to see each agent, the verifier's check and any re-check loop.
+7. In **4 · Ask a question** type: *The landlord says the trust is just a formality. Can I still sign?* —
+   the answer cites `[RISK-TRUST]`.
+8. Optional: switch the language to **O'zbekcha** and click **Approve & analyse** again.
+
+Backup if a service or the network fails: the 2-minute recording `docs/demo/JeonseShield_demo.mp4`, the
+offline HTML reports in `docs/demo/`, or `python scripts/analyze.py --backup` to regenerate them.
 
 ## How it works
 | # | Agent | What it does | Where |
